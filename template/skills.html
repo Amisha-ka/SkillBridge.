@@ -1,0 +1,491 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | Skill Bridge</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f3f7ff;
+            overflow-x:hidden;
+        }
+
+        /* Navbar */
+
+        .navbar{
+            background:linear-gradient(90deg,#003566,#0077b6);
+            padding:16px 60px;
+            box-shadow:0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand{
+            font-size:30px;
+            font-weight:700;
+            color:white !important;
+            letter-spacing:1px;
+        }
+
+        .nav-link{
+            color:white !important;
+            margin-left:18px;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        .nav-link:hover{
+            color:#ffd60a !important;
+            transform:translateY(-2px);
+        }
+
+        .nav-link.active{
+            color:#ffd60a !important;
+            font-weight:600;
+        }
+
+        /* Hero Section */
+
+        .hero-section{
+            background:linear-gradient(135deg,#004aad,#00b4d8);
+            padding:90px 20px;
+            text-align:center;
+            color:white;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .hero-section::before{
+            content:'';
+            position:absolute;
+            width:300px;
+            height:300px;
+            background:rgba(255,255,255,0.08);
+            border-radius:50%;
+            top:-80px;
+            left:-80px;
+        }
+
+        .hero-section::after{
+            content:'';
+            position:absolute;
+            width:250px;
+            height:250px;
+            background:rgba(255,255,255,0.08);
+            border-radius:50%;
+            bottom:-80px;
+            right:-60px;
+        }
+
+        .hero-section h1{
+            font-size:52px;
+            font-weight:700;
+            margin-bottom:20px;
+            position:relative;
+            z-index:2;
+        }
+
+        .hero-section p{
+            font-size:19px;
+            max-width:700px;
+            margin:auto;
+            opacity:0.95;
+            position:relative;
+            z-index:2;
+        }
+
+        /* Skills Section */
+
+        .skills-section{
+            padding:70px 0;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:50px;
+        }
+
+        .section-title h2{
+            font-size:38px;
+            font-weight:700;
+            color:#003566;
+        }
+
+        .section-title p{
+            color:#6c757d;
+            margin-top:10px;
+            font-size:17px;
+        }
+
+        /* Skill Card */
+
+        .skill-card{
+            background:white;
+            border:none;
+            border-radius:25px;
+            padding:30px;
+            height:100%;
+            position:relative;
+            overflow:hidden;
+            transition:0.4s;
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .skill-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 18px 35px rgba(0,0,0,0.12);
+        }
+
+        .skill-icon{
+            width:75px;
+            height:75px;
+            border-radius:20px;
+            background:linear-gradient(135deg,#0077b6,#00b4d8);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:30px;
+            margin-bottom:25px;
+        }
+
+        .skill-title{
+            font-size:24px;
+            font-weight:700;
+            color:#003566;
+            margin-bottom:15px;
+        }
+
+        .skill-description{
+            color:#555;
+            line-height:1.8;
+            font-size:15px;
+        }
+
+        .skill-badge{
+            display:inline-block;
+            margin-top:20px;
+            background:#e8f4ff;
+            color:#0077b6;
+            padding:8px 18px;
+            border-radius:30px;
+            font-size:13px;
+            font-weight:600;
+        }
+
+        /* Empty */
+
+        .empty-box{
+            background:white;
+            border-radius:20px;
+            padding:50px;
+            text-align:center;
+            box-shadow:0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .empty-box i{
+            font-size:60px;
+            color:#dc3545;
+            margin-bottom:20px;
+        }
+
+        /* Footer */
+
+        .footer{
+            background:#003566;
+            color:white;
+            text-align:center;
+            padding:25px;
+            margin-top:50px;
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px){
+
+            .navbar{
+                padding:15px 20px;
+            }
+
+            .hero-section h1{
+                font-size:36px;
+            }
+
+            .hero-section p{
+                font-size:16px;
+            }
+
+            .section-title h2{
+                font-size:30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="{% url 'home' %}">
+            Skill Bridge
+        </a>
+
+        <button class="navbar-toggler bg-white" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end"
+            id="navbarNav">
+
+            <ul class="navbar-nav">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active"
+                        href="{% url 'skills' %}">
+                        Skills
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="{% url 'find_matches' %}">
+                        Matches
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="{% url 'requests_page' %}">
+                        Request
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="{% url 'review' %}">
+                        Reviews
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="{% url 'chat_page' request.user.username %}">
+                        Chat
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="{% url 'job_list' %}">
+                        Jobs
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="{% url 'profile' request.user.id %}">
+                        Profile
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                        href="{% url 'logout' %}">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Hero Section -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <h1>
+            Discover Powerful Skills
+        </h1>
+
+        <p>
+            Learn from talented mentors, share your expertise,
+            and build your future with Skill Bridge.
+            Explore trending technologies and grow your career.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Skills Section -->
+
+<section class="skills-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Popular Skills
+            </h2>
+
+            <p>
+                Learn in-demand skills from experienced mentors
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for skill in skills %}
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="skill-card">
+
+                    <!-- Icon -->
+
+                    <div class="skill-icon">
+
+                        {% if skill.name|lower == "python" %}
+
+                            <i class="fa-brands fa-python"></i>
+
+                        {% elif skill.name|lower == "flutter" %}
+
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+
+                        {% elif skill.name|lower == "data science" %}
+
+                            <i class="fa-solid fa-chart-line"></i>
+
+                        {% elif skill.name|lower == "django" %}
+
+                            <i class="fa-solid fa-code"></i>
+
+                        {% elif skill.name|lower == "java" %}
+
+                            <i class="fa-brands fa-java"></i>
+
+                        {% else %}
+
+                            <i class="fa-solid fa-lightbulb"></i>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Skill Name -->
+
+                    <h4 class="skill-title">
+
+                        {{ skill.name }}
+
+                    </h4>
+
+                    <!-- Description -->
+
+                    <p class="skill-description">
+
+                        {{ skill.description }}
+
+                    </p>
+
+                    <!-- Badge -->
+
+                    <span class="skill-badge">
+
+                        Trending Skill
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+
+                <div class="empty-box">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <h3>No Skills Added Yet</h3>
+
+                    <p class="text-muted mt-2">
+                        Skills will appear here once added.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+
+<footer class="footer">
+
+    <p class="mb-0">
+        © 2026 Skill Bridge | Learn • Teach • Grow
+    </p>
+
+</footer>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

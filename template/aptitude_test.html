@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Python Aptitude Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 40px;
+        }
+
+        .container {
+            width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Python Aptitude Test</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Question 1 -->
+        <div class="question">
+            <p>1. What is the output of the following code? <br> 
+            <code>x = [1, 2, 3]<br>print(x * 2)</code></p>
+            <input type="radio" name="q1" value="[1, 2, 3, 1, 2, 3]" required> [1, 2, 3, 1, 2, 3]<br>
+            <input type="radio" name="q1" value="[2, 4, 6]"> [2, 4, 6]<br>
+            <input type="radio" name="q1" value="[1, 2, 3, 2, 4, 6]"> [1, 2, 3, 2, 4, 6]<br>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question">
+            <p>2. Which keyword is used to define a function in Python?</p>
+            <input type="radio" name="q2" value="def" required> def<br>
+            <input type="radio" name="q2" value="function"> function<br>
+            <input type="radio" name="q2" value="define"> define<br>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question">
+            <p>3. What will be the output of <code>x = "Python"; print(x[1:4])</code>?</p>
+            <input type="radio" name="q3" value="yth" required> yth<br>
+            <input type="radio" name="q3" value="Pyt"> Pyt<br>
+            <input type="radio" name="q3" value="ytho"> ytho<br>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question">
+            <p>4. What is the output of <code>x = {1, 2, 3, 2}; print(len(x))</code>?</p>
+            <input type="radio" name="q4" value="3" required> 3<br>
+            <input type="radio" name="q4" value="4"> 4<br>
+            <input type="radio" name="q4" value="2"> 2<br>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question">
+            <p>5. Which of the following is mutable in Python?</p>
+            <input type="radio" name="q5" value="list" required> list<br>
+            <input type="radio" name="q5" value="tuple"> tuple<br>
+            <input type="radio" name="q5" value="string"> string<br>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question">
+            <p>6. What is the output of this code?<br>
+            <code>x = [1,2,3]; y = x; y.append(4); print(x)</code></p>
+            <input type="radio" name="q6" value="[1, 2, 3, 4]" required> [1, 2, 3, 4]<br>
+            <input type="radio" name="q6" value="[1, 2, 3]"> [1, 2, 3]<br>
+            <input type="radio" name="q6" value="[4]"> [4]<br>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question">
+            <p>7. What will <code>def add_numbers(a, b=5): return a+b; print(add_numbers(3))</code> output?</p>
+            <input type="radio" name="q7" value="8" required> 8<br>
+            <input type="radio" name="q7" value="3"> 3<br>
+            <input type="radio" name="q7" value="5"> 5<br>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question">
+            <p>8. Which syntax creates an empty dictionary?</p>
+            <input type="radio" name="q8" value="{}" required> {}<br>
+            <input type="radio" name="q8" value="[]"> []<br>
+            <input type="radio" name="q8" value="()">( )<br>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question">
+            <p>9. Output of <code>x = [1,2,3,4,5]; print(x[-1])</code>?</p>
+            <input type="radio" name="q9" value="5" required> 5<br>
+            <input type="radio" name="q9" value="1"> 1<br>
+            <input type="radio" name="q9" value="4"> 4<br>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question">
+            <p>10. Output of the loop:<br>
+            <code>for i in range(3): print(i) else: print("Done")</code></p>
+            <input type="radio" name="q10" value="0 1 2 Done" required> 0 1 2 Done<br>
+            <input type="radio" name="q10" value="0 1 2"> 0 1 2<br>
+            <input type="radio" name="q10" value="Done"> Done<br>
+        </div>
+
+        <br>
+        <center>
+            <button type="submit">Submit Test</button>
+        </center>
+
+    </form>
+</div>
+
+</body>
+</html>

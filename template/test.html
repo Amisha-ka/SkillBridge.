@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Test</title>
+</head>
+<body>
+
+<h2>{{ course.course_name }} Test</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <h3>Question 1</h3>
+
+    <input type="radio" name="q1" value="a">
+    Correct Answer
+    <br>
+
+    <input type="radio" name="q1" value="b">
+    Wrong
+    <br><br>
+
+    <h3>Question 2</h3>
+
+    <input type="radio" name="q2" value="b">
+    Correct Answer
+    <br>
+
+    <input type="radio" name="q2" value="a">
+    Wrong
+    <br><br>
+
+    <h3>Question 3</h3>
+
+    <input type="radio" name="q3" value="c">
+    Correct Answer
+    <br>
+
+    <input type="radio" name="q3" value="a">
+    Wrong
+    <br><br>
+
+    <button type="submit">
+        Submit Test
+    </button>
+
+</form>
+
+</body>
+</html>

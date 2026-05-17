@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flutter Aptitude Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 40px;
+        }
+
+        .container {
+            width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Flutter Aptitude Test</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Question 1 -->
+        <div class="question">
+            <p>1. Which language is used to develop Flutter apps?</p>
+            <input type="radio" name="q1" value="Dart" required> Dart<br>
+            <input type="radio" name="q1" value="Java"> Java<br>
+            <input type="radio" name="q1" value="Python"> Python<br>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question">
+            <p>2. What command is used to create a new Flutter project?</p>
+            <input type="radio" name="q2" value="flutter create" required> flutter create<br>
+            <input type="radio" name="q2" value="flutter new"> flutter new<br>
+            <input type="radio" name="q2" value="create flutter"> create flutter<br>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question">
+            <p>3. Which widget is used to create a scrollable list?</p>
+            <input type="radio" name="q3" value="ListView" required> ListView<br>
+            <input type="radio" name="q3" value="Column"> Column<br>
+            <input type="radio" name="q3" value="Container"> Container<br>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question">
+            <p>4. Which widget is used for layout in horizontal direction?</p>
+            <input type="radio" name="q4" value="Row" required> Row<br>
+            <input type="radio" name="q4" value="Column"> Column<br>
+            <input type="radio" name="q4" value="Stack"> Stack<br>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question">
+            <p>5. What does setState() do?</p>
+            <input type="radio" name="q5" value="Updates UI" required> Updates UI<br>
+            <input type="radio" name="q5" value="Deletes widget"> Deletes widget<br>
+            <input type="radio" name="q5" value="Closes app"> Closes app<br>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question">
+            <p>6. Which file is the entry point of Flutter app?</p>
+            <input type="radio" name="q6" value="main.dart" required> main.dart<br>
+            <input type="radio" name="q6" value="app.dart"> app.dart<br>
+            <input type="radio" name="q6" value="index.dart"> index.dart<br>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question">
+            <p>7. Which widget allows overlapping of widgets?</p>
+            <input type="radio" name="q7" value="Stack" required> Stack<br>
+            <input type="radio" name="q7" value="Row"> Row<br>
+            <input type="radio" name="q7" value="Column"> Column<br>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question">
+            <p>8. Which widget is used for clickable button?</p>
+            <input type="radio" name="q8" value="ElevatedButton" required> ElevatedButton<br>
+            <input type="radio" name="q8" value="Text"> Text<br>
+            <input type="radio" name="q8" value="Padding"> Padding<br>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question">
+            <p>9. What does Hot Reload do?</p>
+            <input type="radio" name="q9" value="Updates code without restarting app" required> Updates code without restarting app<br>
+            <input type="radio" name="q9" value="Deletes app"> Deletes app<br>
+            <input type="radio" name="q9" value="Stops app"> Stops app<br>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question">
+            <p>10. Which company developed Flutter?</p>
+            <input type="radio" name="q10" value="Google" required> Google<br>
+            <input type="radio" name="q10" value="Microsoft"> Microsoft<br>
+            <input type="radio" name="q10" value="Facebook"> Facebook<br>
+        </div>
+
+        <!-- Question 11 -->
+        <div class="question">
+            <p>11. Which widget is used to add space between widgets?</p>
+            <input type="radio" name="q11" value="SizedBox" required> SizedBox<br>
+            <input type="radio" name="q11" value="Container"> Container<br>
+            <input type="radio" name="q11" value="Scaffold"> Scaffold<br>
+        </div>
+
+        <!-- Question 12 -->
+        <div class="question">
+            <p>12. Which widget provides basic app structure?</p>
+            <input type="radio" name="q12" value="Scaffold" required> Scaffold<br>
+            <input type="radio" name="q12" value="Text"> Text<br>
+            <input type="radio" name="q12" value="Icon"> Icon<br>
+        </div>
+
+        <br>
+        <center>
+            <button type="submit">Submit Test</button>
+        </center>
+
+    </form>
+</div>
+
+</body>
+</html>

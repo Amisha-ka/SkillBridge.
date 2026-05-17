@@ -1,0 +1,43 @@
+<h2>Data Science Aptitude Test</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>1. Which library is mainly used for data analysis?</p>
+    <input type="radio" name="q1" value="a"> NumPy
+    <input type="radio" name="q1" value="b"> Pandas
+    <input type="radio" name="q1" value="c"> HTML
+
+    <br><br>
+
+    <p>2. Which language is mostly used in Data Science?</p>
+    <input type="radio" name="q2" value="a"> Python
+    <input type="radio" name="q2" value="b"> PHP
+    <input type="radio" name="q2" value="c"> CSS
+
+    <br><br>
+
+    <p>3. Which is used for visualization?</p>
+    <input type="radio" name="q3" value="a"> Tuple
+    <input type="radio" name="q3" value="b"> String
+    <input type="radio" name="q3" value="c"> Graph
+
+    <br><br>
+
+    <p>4. Which library is used for Machine Learning?</p>
+    <input type="radio" name="q4" value="a"> Scikit-learn
+    <input type="radio" name="q4" value="b"> Bootstrap
+    <input type="radio" name="q4" value="c"> HTML
+
+    <br><br>
+
+    <p>5. Data Science mainly works with?</p>
+    <input type="radio" name="q5" value="a"> Games
+    <input type="radio" name="q5" value="b"> Data
+    <input type="radio" name="q5" value="c"> Images
+
+    <br><br>
+
+    <button type="submit">Submit</button>
+
+</form>

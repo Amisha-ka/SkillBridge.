@@ -1,0 +1,659 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobs | Skill Bridge</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f4f7fb;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      background:linear-gradient(135deg,#004aad,#0077ff);
+      padding:16px 60px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .navbar-brand{
+      color:white !important;
+      font-size:30px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .nav-link{
+      color:white !important;
+      margin-left:20px;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-link:hover{
+      color:#ffdd57 !important;
+    }
+
+    .nav-link.active{
+      color:#ffdd57 !important;
+      font-weight:600;
+    }
+
+    /* HERO */
+
+    .hero-section{
+      background:linear-gradient(135deg,#004aad,#008cff);
+      color:white;
+      text-align:center;
+      padding:90px 20px 110px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-section::before{
+      content:'';
+      position:absolute;
+      width:300px;
+      height:300px;
+      background:rgba(255,255,255,0.08);
+      border-radius:50%;
+      top:-100px;
+      left:-80px;
+    }
+
+    .hero-section::after{
+      content:'';
+      position:absolute;
+      width:250px;
+      height:250px;
+      background:rgba(255,255,255,0.08);
+      border-radius:50%;
+      bottom:-100px;
+      right:-70px;
+    }
+
+    .hero-section h1{
+      font-size:52px;
+      font-weight:700;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero-section p{
+      font-size:18px;
+      margin-top:12px;
+      opacity:0.92;
+      position:relative;
+      z-index:2;
+    }
+
+    /* JOB SECTION */
+
+    .jobs-section{
+      margin-top:-70px;
+      position:relative;
+      z-index:5;
+      padding-bottom:80px;
+    }
+
+    .job-card{
+      background:white;
+      border-radius:28px;
+      padding:30px;
+      box-shadow:0 10px 35px rgba(0,0,0,0.08);
+      transition:0.4s;
+      border:1px solid rgba(0,0,0,0.04);
+      height:100%;
+    }
+
+    .job-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .job-badge{
+      background:#e8f1ff;
+      color:#004aad;
+      font-size:13px;
+      font-weight:600;
+      padding:8px 14px;
+      border-radius:50px;
+      display:inline-block;
+      margin-bottom:18px;
+    }
+
+    .job-title{
+      font-size:26px;
+      font-weight:700;
+      color:#111;
+      margin-bottom:8px;
+    }
+
+    .job-company{
+      font-size:17px;
+      font-weight:600;
+      color:#004aad;
+      margin-bottom:15px;
+    }
+
+    .job-info{
+      margin-bottom:12px;
+      color:#555;
+      font-size:15px;
+    }
+
+    .job-info i{
+      color:#0077ff;
+      margin-right:8px;
+      width:20px;
+    }
+
+    .skills-box{
+      background:#f5f8ff;
+      border-radius:14px;
+      padding:14px;
+      margin-top:18px;
+      margin-bottom:22px;
+    }
+
+    .skills-title{
+      font-weight:600;
+      color:#004aad;
+      margin-bottom:8px;
+      font-size:15px;
+    }
+
+    .btn-apply{
+      width:100%;
+      border:none;
+      background:linear-gradient(135deg,#004aad,#0077ff);
+      color:white;
+      padding:14px;
+      border-radius:14px;
+      font-weight:600;
+      transition:0.3s;
+      text-decoration:none;
+      display:inline-block;
+      text-align:center;
+    }
+
+    .btn-apply:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(0,119,255,0.2);
+      color:white;
+    }
+
+    /* EMPTY */
+
+    .empty-box{
+      background:white;
+      padding:50px;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .empty-box i{
+      font-size:60px;
+      color:#004aad;
+      margin-bottom:20px;
+    }
+
+    /* FOOTER */
+
+    .footer{
+      background:#031b4e;
+      color:white;
+      padding-top:70px;
+      padding-bottom:20px;
+    }
+
+    .footer-logo{
+      font-size:32px;
+      font-weight:700;
+      margin-bottom:18px;
+    }
+
+    .footer p{
+      color:#d7d7d7;
+      line-height:1.8;
+    }
+
+    .footer h5{
+      margin-bottom:20px;
+      font-weight:600;
+    }
+
+    .footer-links{
+      list-style:none;
+      padding:0;
+    }
+
+    .footer-links li{
+      margin-bottom:12px;
+    }
+
+    .footer-links a{
+      text-decoration:none;
+      color:#d7d7d7;
+      transition:0.3s;
+    }
+
+    .footer-links a:hover{
+      color:#ffdd57;
+      padding-left:5px;
+    }
+
+    .social-icons a{
+      width:42px;
+      height:42px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,0.08);
+      border-radius:50%;
+      color:white;
+      margin-right:10px;
+      transition:0.3s;
+      text-decoration:none;
+    }
+
+    .social-icons a:hover{
+      background:#ffdd57;
+      color:#111;
+      transform:translateY(-4px);
+    }
+
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,0.1);
+      margin-top:40px;
+      padding-top:20px;
+      text-align:center;
+      color:#cfcfcf;
+      font-size:14px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:991px){
+
+      .navbar{
+        padding:15px 20px;
+      }
+
+      .hero-section h1{
+        font-size:36px;
+      }
+
+      .nav-link{
+        margin-left:0;
+        margin-top:10px;
+      }
+
+      .job-card{
+        padding:22px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="{% url 'home' %}">
+      Skill Bridge
+    </a>
+
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+
+      <ul class="navbar-nav align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home' %}">
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'skills' %}">
+            Skills
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'find_matches' %}">
+            Matches
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'requests_page' %}">
+            Requests
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'review' %}">
+            Reviews
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link"
+             href="{% url 'chat_page' request.user.username %}">
+             Chat
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active"
+             href="{% url 'job_list' %}">
+             Jobs
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link"
+             href="{% url 'profile' request.user.id %}">
+             Profile
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link"
+             href="{% url 'logout' %}">
+             Logout
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero-section">
+
+  <h1>Discover Your Dream Job</h1>
+
+  <p>
+    Explore opportunities that match your skills and career goals.
+  </p>
+
+</section>
+
+<!-- JOBS SECTION -->
+
+<section class="jobs-section">
+
+  <div class="container">
+
+    {% if jobs %}
+
+      <div class="row g-4">
+
+        {% for job in jobs %}
+
+        <div class="col-lg-6">
+
+          <div class="job-card">
+
+            <div class="job-badge">
+              <i class="fa-solid fa-briefcase me-2"></i>
+              Hiring Now
+            </div>
+
+            <h3 class="job-title">
+              {{ job.title }}
+            </h3>
+
+            <div class="job-company">
+              {{ job.company }}
+            </div>
+
+            <div class="job-info">
+              <i class="fa-solid fa-location-dot"></i>
+              {{ job.location }}
+            </div>
+
+            <div class="job-info">
+              <i class="fa-solid fa-building"></i>
+              Full Time Opportunity
+            </div>
+
+            <div class="skills-box">
+
+              <div class="skills-title">
+                Required Skills
+              </div>
+
+              <div>
+                {{ job.skills }}
+              </div>
+
+            </div>
+
+            <a href="{{ job.apply_link }}"
+               target="_blank"
+               class="btn-apply">
+
+               <i class="fa-solid fa-paper-plane me-2"></i>
+               Apply Now
+
+            </a>
+
+          </div>
+
+        </div>
+
+        {% endfor %}
+
+      </div>
+
+    {% else %}
+
+      <div class="empty-box">
+
+        <i class="fa-solid fa-briefcase"></i>
+
+        <h3 class="fw-bold mb-3">
+          No Jobs Available
+        </h3>
+
+        <p class="text-muted mb-0">
+          New opportunities will appear here soon.
+        </p>
+
+      </div>
+
+    {% endif %}
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <div class="container">
+
+    <div class="row gy-5">
+
+      <!-- ABOUT -->
+
+      <div class="col-lg-4">
+
+        <div class="footer-logo">
+          Skill Bridge
+        </div>
+
+        <p>
+          Skill Bridge connects learners and mentors together through skill exchange, assessments, networking, and career opportunities.
+        </p>
+
+        <div class="social-icons mt-4">
+
+          <a href="#">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="#">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+
+          <a href="#">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+
+          <a href="#">
+            <i class="fab fa-x-twitter"></i>
+          </a>
+
+          <a href="#">
+            <i class="fab fa-youtube"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- QUICK LINKS -->
+
+      <div class="col-lg-2 col-md-6">
+
+        <h5>Quick Links</h5>
+
+        <ul class="footer-links">
+
+          <li>
+            <a href="{% url 'home' %}">Home</a>
+          </li>
+
+          <li>
+            <a href="{% url 'skills' %}">Skills</a>
+          </li>
+
+          <li>
+            <a href="{% url 'find_matches' %}">Matches</a>
+          </li>
+
+          <li>
+            <a href="{% url 'job_list' %}">Jobs</a>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <!-- SUPPORT -->
+
+      <div class="col-lg-3 col-md-6">
+
+        <h5>Support</h5>
+
+        <ul class="footer-links">
+
+          <li>
+            <a href="#">Help Center</a>
+          </li>
+
+          <li>
+            <a href="#">FAQs</a>
+          </li>
+
+          <li>
+            <a href="#">Privacy Policy</a>
+          </li>
+
+          <li>
+            <a href="#">Terms & Conditions</a>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <!-- CONTACT -->
+
+      <div class="col-lg-3">
+
+        <h5>Contact Us</h5>
+
+        <p>
+          <i class="fa-solid fa-envelope me-2"></i>
+          skillbridge@gmail.com
+        </p>
+
+        <p>
+          <i class="fa-solid fa-phone me-2"></i>
+          +91 9876543210
+        </p>
+
+        <p>
+          <i class="fa-solid fa-location-dot me-2"></i>
+          Kerala, India
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      © 2025 <strong>Skill Bridge</strong>. All Rights Reserved.
+
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

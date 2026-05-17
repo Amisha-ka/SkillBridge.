@@ -1,0 +1,636 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Bridge | Profile</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#eef4ff;
+            overflow-x:hidden;
+        }
+
+        /* Navbar */
+
+        .navbar{
+            background:linear-gradient(90deg,#003f88,#0077b6);
+            padding:16px 60px;
+            box-shadow:0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand{
+            font-size:30px;
+            font-weight:700;
+            color:white !important;
+            letter-spacing:1px;
+        }
+
+        .nav-link{
+            color:white !important;
+            margin-left:15px;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        .nav-link:hover{
+            color:#ffd60a !important;
+            transform:translateY(-2px);
+        }
+
+        .nav-link.active{
+            color:#ffd60a !important;
+        }
+
+        /* Header */
+
+        .profile-header{
+            background:linear-gradient(135deg,#004aad,#00b4d8);
+            padding:70px 20px;
+            text-align:center;
+            color:white;
+            position:relative;
+        }
+
+        .profile-avatar{
+            width:130px;
+            height:130px;
+            border-radius:50%;
+            background:white;
+            margin:auto;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:50px;
+            color:#004aad;
+            font-weight:700;
+            box-shadow:0 8px 25px rgba(0,0,0,0.2);
+            margin-bottom:20px;
+        }
+
+        .profile-header h2{
+            font-weight:700;
+            font-size:38px;
+        }
+
+        .profile-header p{
+            font-size:18px;
+            opacity:0.95;
+        }
+
+        /* Section */
+
+        .profile-section{
+            padding:50px 0;
+        }
+
+        /* Cards */
+
+        .main-card{
+            background:white;
+            border:none;
+            border-radius:25px;
+            padding:30px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            transition:0.3s;
+        }
+
+        .main-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .section-title{
+            font-size:22px;
+            font-weight:700;
+            color:#003566;
+            margin-bottom:25px;
+        }
+
+        /* Info Box */
+
+        .info-box{
+            background:#f8fbff;
+            border-radius:15px;
+            padding:18px;
+            margin-bottom:15px;
+            border-left:5px solid #0077b6;
+        }
+
+        .info-box strong{
+            color:#003566;
+        }
+
+        /* Score Box */
+
+        .score-card{
+            background:linear-gradient(135deg,#ffffff,#f0f7ff);
+            border-radius:18px;
+            padding:20px;
+            margin-top:20px;
+            border:1px solid #dbe9ff;
+        }
+
+        .score-title{
+            font-size:18px;
+            font-weight:700;
+            color:#003566;
+            margin-bottom:15px;
+        }
+
+        /* Buttons */
+
+        .custom-btn{
+            border:none;
+            border-radius:12px;
+            padding:12px;
+            width:100%;
+            font-weight:600;
+            margin-top:12px;
+            transition:0.3s;
+        }
+
+        .btn-primary-custom{
+            background:linear-gradient(90deg,#0077b6,#0096c7);
+            color:white;
+        }
+
+        .btn-primary-custom:hover{
+            transform:translateY(-2px);
+            box-shadow:0 8px 20px rgba(0,119,182,0.3);
+        }
+
+        .btn-success-custom{
+            background:linear-gradient(90deg,#2b9348,#55a630);
+            color:white;
+        }
+
+        .btn-success-custom:hover{
+            transform:translateY(-2px);
+            box-shadow:0 8px 20px rgba(43,147,72,0.3);
+        }
+
+        .btn-dark-custom{
+            background:#495057;
+            color:white;
+        }
+
+        .btn-edit{
+            background:linear-gradient(90deg,#3a0ca3,#4361ee);
+            color:white;
+        }
+
+        .btn-edit:hover{
+            transform:translateY(-2px);
+            box-shadow:0 8px 20px rgba(67,97,238,0.3);
+        }
+
+        /* Badge */
+
+        .badge{
+            font-size:14px;
+            padding:8px 14px;
+            border-radius:20px;
+        }
+
+        /* Review */
+
+        .review-box{
+            background:#f8fbff;
+            border-radius:18px;
+            padding:20px;
+            margin-bottom:20px;
+            border:1px solid #e3efff;
+            transition:0.3s;
+        }
+
+        .review-box:hover{
+            transform:translateY(-4px);
+            box-shadow:0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .review-stars{
+            color:#ffb703;
+            font-size:18px;
+        }
+
+        .review-user{
+            color:#003566;
+            font-weight:600;
+        }
+
+        .empty-review{
+            text-align:center;
+            padding:40px;
+            color:gray;
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px){
+
+            .navbar{
+                padding:15px 20px;
+            }
+
+            .profile-header h2{
+                font-size:30px;
+            }
+
+            .profile-avatar{
+                width:110px;
+                height:110px;
+                font-size:40px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <a class="navbar-brand" href="{% url 'home' %}">
+        Skill Bridge
+    </a>
+
+    <div class="collapse navbar-collapse justify-content-end">
+
+        <ul class="navbar-nav">
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'home' %}">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'skills' %}">Skills</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'find_matches' %}">Matches</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'requests_page' %}">Request</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'review' %}">Reviews</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'chat_page' request.user.username %}">
+                    Chat
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'job_list' %}">
+                    Jobs
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link active" href="#">
+                    Profile
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'logout' %}">
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</nav>
+
+<!-- Profile Header -->
+
+<section class="profile-header">
+
+    <div class="profile-avatar">
+        <i class="fa-solid fa-user"></i>
+    </div>
+
+    <h2>{{ profile_user.username }}</h2>
+
+    <p>
+        Mentor in <b>{{ skill_profile.teach_skills }}</b>
+        <br>
+        Learning <b>{{ skill_profile.learn_skills }}</b>
+    </p>
+
+</section>
+
+<!-- Main Section -->
+
+<section class="profile-section">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- Left Side -->
+
+            <div class="col-lg-4">
+
+                <div class="main-card">
+
+                    <h4 class="section-title">
+                        <i class="fa-solid fa-user me-2"></i>
+                        Personal Information
+                    </h4>
+
+                    <div class="info-box">
+                        <strong>Email:</strong>
+                        <br>
+                        {{ profile_user.email }}
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Teaching Skill:</strong>
+                        <br>
+                        {{ skill_profile.teach_skills }}
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Learning Skill:</strong>
+                        <br>
+                        {{ skill_profile.learn_skills }}
+                    </div>
+
+                    <!-- Python Score -->
+
+                    {% if skill_profile.teach_skills|lower == "python" and python_profile and python_profile.test_score > 0 %}
+
+                    <div class="score-card">
+
+                        <div class="score-title">
+                            Python Mentor Test
+                        </div>
+
+                        <p>
+                            <strong>Score:</strong>
+                            {{ python_profile.test_score }}/10
+                        </p>
+
+                        <p>
+                            <strong>Level:</strong>
+
+                            {% if python_profile.level == "Pro" %}
+
+                                <span class="badge bg-success">
+                                    {{ python_profile.level }}
+                                </span>
+
+                            {% elif python_profile.level == "Average" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    {{ python_profile.level }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+                                    {{ python_profile.level }}
+                                </span>
+
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                    <!-- Flutter Score -->
+
+                    {% if skill_profile.teach_skills|lower == "flutter" and flutter_score %}
+
+                    <div class="score-card">
+
+                        <div class="score-title">
+                            Flutter Mentor Test
+                        </div>
+
+                        <p>
+                            <strong>Score:</strong>
+                            {{ flutter_score.score }}/3
+                        </p>
+
+                        <p>
+                            <strong>Level:</strong>
+
+                            {% if flutter_score.score >= 3 %}
+
+                                <span class="badge bg-success">
+                                    Pro
+                                </span>
+
+                            {% elif flutter_score.score == 2 %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Average
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+                                    Beginner
+                                </span>
+
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                    <!-- Data Science Score -->
+
+                    {% if skill_profile.teach_skills|lower == "data science" and datascience_score %}
+
+                    <div class="score-card">
+
+                        <div class="score-title">
+                            Data Science Mentor Test
+                        </div>
+
+                        <p>
+                            <strong>Score:</strong>
+                            {{ datascience_score.score }}/5
+                        </p>
+
+                        <p>
+                            <strong>Level:</strong>
+
+                            {% if datascience_score.score >= 4 %}
+
+                                <span class="badge bg-success">
+                                    Pro
+                                </span>
+
+                            {% elif datascience_score.score >= 2 %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Average
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+                                    Beginner
+                                </span>
+
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                    <!-- Assessment -->
+
+                    <div class="score-card">
+
+                        <div class="score-title">
+                            Course Assessment
+                        </div>
+
+                        {% if not skill_profile.course_completed %}
+
+                        <a href="{% url 'complete_course' profile_user.id %}"
+                           class="btn custom-btn btn-success-custom">
+
+                            <i class="fa-solid fa-circle-check me-2"></i>
+                            Mark Course Completed
+
+                        </a>
+
+                        <button class="btn custom-btn btn-dark-custom" disabled>
+
+                            <i class="fa-solid fa-lock me-2"></i>
+                            Complete Course to Unlock Assessment
+
+                        </button>
+
+                        {% else %}
+
+                        <a href="{% url 'assessment' %}"
+                           class="btn custom-btn btn-primary-custom">
+
+                            <i class="fa-solid fa-pen-to-square me-2"></i>
+                            Take Assessment Test
+
+                        </a>
+
+                        <a href="{% url 'certificate' %}"
+                           class="btn custom-btn btn-success-custom">
+
+                            <i class="fa-solid fa-award me-2"></i>
+                            Download Certificate
+
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Edit Button -->
+
+                    <a href="{% url 'edit_profile' %}"
+                       class="btn custom-btn btn-edit mt-4">
+
+                        <i class="fa-solid fa-pen me-2"></i>
+                        Edit Profile
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Reviews -->
+
+            <div class="col-lg-8">
+
+                <div class="main-card">
+
+                    <h4 class="section-title">
+                        <i class="fa-solid fa-star me-2"></i>
+                        Reviews & Ratings
+                    </h4>
+
+                    {% if reviews %}
+
+                        {% for review in reviews %}
+
+                        <div class="review-box">
+
+                            <div class="review-stars mb-2">
+                                ⭐ {{ review.rating }}/5
+                            </div>
+
+                            <p>
+                                "{{ review.comment }}"
+                            </p>
+
+                            <div class="review-user">
+                                - {{ review.reviewer.username }}
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                    <div class="empty-review">
+
+                        <i class="fa-regular fa-face-smile fa-3x mb-3"></i>
+
+                        <h5>No Reviews Yet</h5>
+
+                        <p>
+                            Reviews from connected learners will appear here.
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,612 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Find Matches | Skill Bridge</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f4f7fb;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      background:linear-gradient(90deg,#003b8b,#0077b6);
+      padding:16px 60px;
+      box-shadow:0 4px 18px rgba(0,0,0,0.08);
+    }
+
+    .navbar-brand{
+      color:#fff !important;
+      font-size:30px;
+      font-weight:800;
+      letter-spacing:1px;
+    }
+
+    .nav-link{
+      color:#fff !important;
+      margin-left:22px;
+      font-weight:500;
+      position:relative;
+      transition:0.3s;
+    }
+
+    .nav-link:hover{
+      color:#ffdd57 !important;
+    }
+
+    .nav-link.active{
+      color:#ffdd57 !important;
+      font-weight:700;
+    }
+
+    /* HERO */
+
+    .hero{
+      background:linear-gradient(135deg,#004aad,#0077b6);
+      color:#fff;
+      padding:70px 20px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:300px;
+      height:300px;
+      background:rgba(255,255,255,0.08);
+      border-radius:50%;
+      top:-100px;
+      right:-80px;
+    }
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      width:250px;
+      height:250px;
+      background:rgba(255,255,255,0.05);
+      border-radius:50%;
+      bottom:-120px;
+      left:-70px;
+    }
+
+    .hero h1{
+      font-size:48px;
+      font-weight:800;
+      margin-bottom:15px;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero p{
+      font-size:18px;
+      opacity:0.95;
+      position:relative;
+      z-index:1;
+    }
+
+    /* MAIN */
+
+    .main-section{
+      margin-top:-50px;
+      position:relative;
+      z-index:10;
+      padding-bottom:60px;
+    }
+
+    /* PROFILE CARD */
+
+    .profile-card{
+      background:#fff;
+      border-radius:22px;
+      padding:35px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      margin-bottom:35px;
+      border:none;
+    }
+
+    .profile-card h4{
+      color:#004aad;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+
+    .info-box{
+      background:#f5f9ff;
+      border-radius:15px;
+      padding:18px;
+      margin-bottom:15px;
+      border-left:5px solid #0077b6;
+    }
+
+    .info-box strong{
+      color:#003b8b;
+    }
+
+    /* MATCH CARDS */
+
+    .match-card{
+      background:#fff;
+      border-radius:24px;
+      padding:30px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.08);
+      transition:0.35s;
+      height:100%;
+      position:relative;
+      overflow:hidden;
+      border:none;
+    }
+
+    .match-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    .match-badge{
+      position:absolute;
+      top:18px;
+      right:18px;
+      background:#e8f1ff;
+      color:#004aad;
+      padding:8px 16px;
+      border-radius:50px;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .avatar{
+      width:90px;
+      height:90px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#004aad,#00a6fb);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-size:34px;
+      margin-bottom:20px;
+      box-shadow:0 8px 20px rgba(0,119,182,0.25);
+    }
+
+    .match-card h4{
+      color:#003b8b;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+
+    .skill-box{
+      background:#f4f8ff;
+      border-radius:14px;
+      padding:15px;
+      margin-bottom:14px;
+    }
+
+    .skill-box p{
+      margin-bottom:0;
+      font-size:15px;
+    }
+
+    .skill-box strong{
+      color:#004aad;
+    }
+
+    /* BUTTON */
+
+    .btn-connect{
+      background:linear-gradient(90deg,#004aad,#0077b6);
+      border:none;
+      color:#fff;
+      width:100%;
+      padding:13px;
+      border-radius:14px;
+      font-weight:600;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    .btn-connect:hover{
+      background:linear-gradient(90deg,#00337a,#005f91);
+      transform:scale(1.02);
+    }
+
+    /* EMPTY */
+
+    .empty-box{
+      background:#fff;
+      border-radius:22px;
+      padding:60px 30px;
+      text-align:center;
+      box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .empty-box i{
+      font-size:65px;
+      color:#0077b6;
+      margin-bottom:20px;
+    }
+
+    .empty-box h4{
+      color:#003b8b;
+      font-weight:700;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:991px){
+
+      .navbar{
+        padding:15px 20px;
+      }
+
+      .hero h1{
+        font-size:34px;
+      }
+
+      .hero p{
+        font-size:15px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg">
+
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="{% url 'home' %}">
+      Skill Bridge
+    </a>
+
+    <button class="navbar-toggler bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+
+      <ul class="navbar-nav">
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home' %}">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'skills' %}">Skills</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'find_matches' %}">
+            Matches
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'requests_page' %}">
+            Requests
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'review' %}">
+            Reviews
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'chat_page' request.user.username %}">
+            Chat
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'job_list' %}">
+            Jobs
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'profile' request.user.id %}">
+            Profile
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'logout' %}">
+            Logout
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <h1>Find Your Perfect Skill Match</h1>
+
+  <p>
+    Connect with mentors and learners to exchange knowledge,
+    build skills, and grow together.
+  </p>
+
+</section>
+
+<!-- MAIN -->
+
+<section class="container main-section">
+
+  <!-- ALERTS -->
+
+  {% if messages %}
+    {% for message in messages %}
+
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+
+        {{ message }}
+
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+
+      </div>
+
+    {% endfor %}
+  {% endif %}
+
+  <!-- USER PROFILE -->
+
+  {% if user_profile %}
+
+  <div class="profile-card">
+
+    <h4>
+      <i class="fa-solid fa-user-graduate me-2"></i>
+      Your Skill Profile
+    </h4>
+
+    <div class="row">
+
+      <div class="col-md-6">
+
+        <div class="info-box">
+
+          <p>
+            <strong>You Teach:</strong><br>
+            {{ user_profile.teach_skills|default:"Not Added" }}
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6">
+
+        <div class="info-box">
+
+          <p>
+            <strong>You Want To Learn:</strong><br>
+            {{ user_profile.learn_skills|default:"Not Added" }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  {% endif %}
+
+  <!-- MATCHES -->
+
+  {% if matches %}
+
+  <div class="row g-4">
+
+    {% for match in matches %}
+
+    <div class="col-lg-6">
+
+      <div class="match-card">
+
+        <div class="match-badge">
+          Perfect Match
+        </div>
+
+        <div class="avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+
+        <h4>{{ match.user.username }}</h4>
+
+        <div class="skill-box">
+
+          <p>
+            <strong>Teaches:</strong><br>
+            {{ match.teach_skills }}
+          </p>
+
+        </div>
+
+        <div class="skill-box">
+
+          <p>
+            <strong>Wants To Learn:</strong><br>
+            {{ match.learn_skills }}
+          </p>
+
+        </div>
+
+        <form class="send-request-form"
+              method="post"
+              action="{% url 'send_request' match.user.id %}">
+
+          {% csrf_token %}
+
+          <button type="submit" class="btn btn-connect">
+
+            <i class="fa-solid fa-handshake me-2"></i>
+            Connect & Exchange Skills
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+  {% else %}
+
+  <div class="empty-box">
+
+    <i class="fa-solid fa-user-group"></i>
+
+    <h4>No Matches Found</h4>
+
+    <p class="text-muted mt-3">
+      We couldn't find matching users right now.
+      Try updating your skills to discover more connections.
+    </p>
+
+  </div>
+
+  {% endif %}
+
+</section>
+
+<!-- AJAX -->
+
+<script>
+
+function getCookie(name) {
+
+  let cookieValue = null;
+
+  if (document.cookie && document.cookie !== '') {
+
+    const cookies = document.cookie.split(';');
+
+    for (let i = 0; i < cookies.length; i++) {
+
+      const cookie = cookies[i].trim();
+
+      if (cookie.substring(0, name.length + 1) === (name + '=')) {
+
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+
+      }
+    }
+  }
+
+  return cookieValue;
+}
+
+document.querySelectorAll('.send-request-form').forEach(form => {
+
+  form.addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    const url = this.action;
+    const csrftoken = getCookie('csrftoken');
+
+    fetch(url, {
+
+      method: 'POST',
+
+      headers: {
+        'X-CSRFToken': csrftoken,
+        'X-Requested-With': 'XMLHttpRequest',
+        'Accept': 'application/json'
+      },
+
+      credentials: 'same-origin'
+
+    })
+
+    .then(resp => resp.json())
+
+    .then(data => {
+
+      if (data.status === 'ok' || data.status === 'exists') {
+
+        Swal.fire({
+
+          icon: data.status === 'exists' ? 'info' : 'success',
+
+          title: data.message || 'Request Sent!',
+
+          confirmButtonColor: '#004aad'
+
+        });
+
+      } else {
+
+        Swal.fire({
+
+          icon: 'error',
+          title: 'Error',
+          text: data.message || 'Could not send request'
+
+        });
+
+      }
+
+    })
+
+    .catch(() => {
+
+      Swal.fire({
+
+        icon: 'error',
+        title: 'Network Error',
+        text: 'Something went wrong'
+
+      });
+
+    });
+
+  });
+
+});
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+</head>
+<body>
+
+<h1>Your Score: {{ score }}/3</h1>
+
+{% if passed %}
+
+    <h2 style="color:green;">
+        Congratulations! You Passed
+    </h2>
+
+    <a href="{% url 'certificate' %}">
+        Download Certificate
+    </a>
+
+{% else %}
+
+    <h2 style="color:red;">
+        You Failed
+    </h2>
+
+{% endif %}
+
+</body>
+</html>
